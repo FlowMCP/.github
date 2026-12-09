@@ -2,8 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 
-const REFS_URL = 'https://raw.githubusercontent.com/FlowMCP/flowmcp-spec/main/generated/refs.resolved.json'
-const MANIFEST_URL = 'https://raw.githubusercontent.com/FlowMCP/flowmcp-spec/main/generated/docs-payload/manifest.json'
+const REFS_URL = 'https://raw.githubusercontent.com/FlowMCP/flowmcp-spec/main/refs.resolved.json'
+const MANIFEST_URL = 'https://raw.githubusercontent.com/FlowMCP/flowmcp-spec/main/manifest.json'
 const OUT_PATH = path.resolve( 'src/data/refs.json' )
 const EXPECTED_SCHEMA = 'refs/1.0.0'
 const STATS_NULL_BLOCK = {
