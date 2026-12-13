@@ -84,7 +84,7 @@ if [ -n "$HITS" ]; then
     echo "How to fix:"
     echo "  - Replace with {{stats.count_schemas}} / {{stats.count_unique_datasources}} / {{stats.count_tools}} placeholders"
     echo "  - Use a generator script (e.g. render-readme.mjs / sync-stats.mjs) to render the template"
-    echo "  - See https://github.com/FlowMCP/flowmcp-schemas-public/blob/main/stats.json for current values"
+    echo "  - See meta.stats in https://github.com/FlowMCP/flowmcp-spec/blob/main/manifest.json for current values"
     exit 1
 fi
 

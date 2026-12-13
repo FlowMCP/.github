@@ -4,9 +4,10 @@ name: Check Boilerplate Numbers
 # Schema-/Tool-/Datenquellen-Zahlen and fails when matches outside the
 # whitelist paths are detected.
 #
-# Source-of-Truth for current numbers is flowmcp-schemas-public/stats.json.
-# Pattern is built dynamically from stats.json so the lint rule auto-updates
-# whenever the stats update upstream.
+# Source of the current numbers is meta.stats in the public flowmcp-spec
+# manifest.json (the same numbers the stats pipeline publishes). The pattern is
+# built from it on every run, so the rule follows each stats update. A plain
+# stats.json (top-level count_* keys) is read as well.
 #
 # Memo 060 Phase 8 / PRD-026 Task A.
 
@@ -19,8 +20,8 @@ on:
         description: "Comma-separated list of path fragments to exclude from scan (default covers build outputs, templates, source-of-truth files, historic spec versions)"
       stats-url:
         type: string
-        default: "https://raw.githubusercontent.com/FlowMCP/flowmcp-schemas-public/main/stats.json"
-        description: "URL of the stats.json that defines current boilerplate numbers"
+        default: "https://raw.githubusercontent.com/FlowMCP/flowmcp-spec/main/manifest.json"
+        description: "URL of a public JSON file with the current numbers (manifest.json with meta.stats, or a stats.json)"
       additional-patterns:
         type: string
         default: ""
@@ -41,7 +42,7 @@ jobs:
       - name: Build pattern
         id: pattern
         run: |
-          VALS=$(jq -r '[.count_schemas, .count_unique_datasources, .count_tools] | map(tostring) | unique | join("|")' /tmp/stats.json)
+          VALS=$(jq -r '(.meta.stats // .) | [.count_schemas, .count_unique_datasources, .count_tools] | map(tostring) | unique | join("|")' /tmp/stats.json)
           if [ -n "${{ inputs.additional-patterns }}" ]; then
             VALS="${VALS}|${{ inputs.additional-patterns }}"
           fi
@@ -98,7 +99,7 @@ jobs:
               echo "How to fix:"
               echo "  - Replace with {{stats.count_schemas}} / {{stats.count_unique_datasources}} / {{stats.count_tools}} placeholders"
               echo "  - Use a generator script (e.g. render-readme.mjs / sync-stats.mjs) to render the template"
-              echo "  - See https://github.com/FlowMCP/flowmcp-schemas-public/blob/main/stats.json for current values"
+              echo "  - See meta.stats in https://github.com/FlowMCP/flowmcp-spec/blob/main/manifest.json for current values"
               exit 1
           fi
 

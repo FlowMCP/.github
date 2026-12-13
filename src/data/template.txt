@@ -1,53 +1,24 @@
 # FlowMCP
 
-FlowMCP is a framework designed to adapt and expose existing web APIs (e.g., REST interfaces) through a standardized Model Context Protocol (MCP) interface. It allows APIs to be consumed by AI systems in a structured, testable, and semantically consistent way.
+Schema-driven framework that turns web APIs and data sources into MCP tools for AI agents.
 
 [Documentation →](https://flowmcp.github.io)
-
-## Choose your entry point
-
-- **[Hackathon Builder](https://flowmcp.github.io/quickstart/quickstart/)** — Copy the Hackathon Kit skill snippet into your AI assistant's context and scaffold an MCP server in <60s. Nothing to install.
-- **[AI Engineer](https://flowmcp.github.io/specification/overview/)** — Architecture in 30 min — Concepts + Specification + Reference.
-- **[Schema Maintainer](https://flowmcp.github.io/specification/schema-format/)** — Strict v{{spec.currentVersion}} schema format with shared lists + validation rules.
-- **[Decision Maker](https://flowmcp.github.io/about/for-decision-makers/)** — Use cases, comparison, trust, roadmap — in 5 min.
 
 ## Core
 
 {{core}}
 
-- **flowmcp-cli**: Command-line interface for developing, validating, and managing FlowMCP API schemas
-- **flowmcp-core**: Framework for adapting REST APIs into MCP-compatible tools with schema-driven validation
-- **flowmcp-schemas**: {{stats.count_schemas}} curated API schemas across {{stats.count_unique_datasources}} unique datasources
-- **flowmcp-spec**: FlowMCP v{{spec.currentVersion}} specification — 24 spec documents, reference examples, LLM-consumable [llms.txt]({{spec.llmsTxtUrl}})
-- **flowmcp-servers**: Local (stdio) and remote (HTTP/SSE) servers for deploying FlowMCP schemas
-- **flowmcp-grading**: Schema-quality grading system — assesses single-schema and selection-level quality across phases, dimensions, and tiers (autonomous / group-bound)
-
 ## Payment
 
 {{payment}}
-
-- **x402-core**: Multi-chain ERC20 payment layer using EIP-3009 signed authorizations with CAIP-2 network routing
-- **x402-mcp-middleware**: Express middleware for payment-gated MCP servers with automatic routing and JSON-RPC 402 compliance
-- **x402-flowmcp-org**: Payment-gated MCP server with X402 on-chain payments, Avalanche data, and A2A protocol support
 
 ## Agent Server
 
 {{validation}}
 
-- **mcp-agent-server**: MCP server with AI agent-powered tools built on FlowMCP schemas
-- **[AgentProbe](https://github.com/agentprobe)**: Multi-protocol agent endpoint validator — own GitHub organization
-
 ## Add-ons
 
 {{addons}}
-
-- **geo-gtfs-toolkit**: Convert GTFS Schedule feeds (CSV in ZIP) to queryable SQLite with quality seal, capability detection, and reusable default queries
-- **geo-geojson-toolkit**: Load GeoJSON FeatureCollections (RFC 7946) from a URL into memory and serve spatially queryable, auto-injected spatial tools
-- **geo-csv-tsv-toolkit**: Load geo CSV/TSV from a URL into memory with a mandatory parse config (no silent defaults) and auto-injected spatial tools
-- **geo-osm-toolkit**: Query OpenStreetMap two ways — the live Overpass API with curated categories and selections, and a local DuckDB file baked from a Geofabrik extract — plus local routing, local geocoding and shared geo helpers
-- **time-csv-toolkit**: Load event CSVs from a URL into memory with a mandatory parse config (no silent defaults) and run deterministic, structured date methods (addInterval, eventsInRange, eventsInCalendarWeek, timeResolve) with additive ISO-8601 normalization
-- **geo-zhv-toolkit**: Convert the German central stop registry (zHV / Zentrales Haltestellenverzeichnis, DELFI) XML into a sealed SQLite stop directory (DHID + coordinates + AGS) with a heuristic EVA↔DHID bridge
-- **geo-idbridge-toolkit**: Resolve a German railway station from exactly one identifier (coordinates, EVA, DHID, station number or name) to all five identifiers plus a canonical location, confidence and provenance
 
 ---
 

@@ -16,12 +16,6 @@ const config = [
                 "githubWorkflowPath": "test-on-push.yml"
             },
             {
-                "title": "flowmcp-schemas-public",
-                "githubUserName": "FlowMCP",
-                "githubRepository": "flowmcp-schemas-public",
-                "githubWorkflowPath": "test-on-push.yml"
-            },
-            {
                 "title": "flowmcp-spec",
                 "githubUserName": "FlowMCP",
                 "githubRepository": "flowmcp-spec",
@@ -121,6 +115,12 @@ const config = [
                 "title": "geo-idbridge-toolkit",
                 "githubUserName": "FlowMCP",
                 "githubRepository": "geo-idbridge-toolkit",
+                "githubWorkflowPath": "test-on-push.yml"
+            },
+            {
+                "title": "web-cc-toolkit",
+                "githubUserName": "FlowMCP",
+                "githubRepository": "web-cc-toolkit",
                 "githubWorkflowPath": "test-on-push.yml"
             }
         ]
