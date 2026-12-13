@@ -100,9 +100,9 @@ const config = [
                 "githubWorkflowPath": "test-on-push.yml"
             },
             {
-                "title": "geo-overpass-toolkit",
+                "title": "geo-osm-toolkit",
                 "githubUserName": "FlowMCP",
-                "githubRepository": "geo-overpass-toolkit",
+                "githubRepository": "geo-osm-toolkit",
                 "githubWorkflowPath": "test-on-push.yml"
             },
             {
@@ -112,15 +112,15 @@ const config = [
                 "githubWorkflowPath": "test-on-push.yml"
             },
             {
-                "title": "geo-dzt-toolkit",
-                "githubUserName": "FlowMCP",
-                "githubRepository": "geo-dzt-toolkit",
-                "githubWorkflowPath": "test-on-push.yml"
-            },
-            {
                 "title": "geo-zhv-toolkit",
                 "githubUserName": "FlowMCP",
                 "githubRepository": "geo-zhv-toolkit",
+                "githubWorkflowPath": "test-on-push.yml"
+            },
+            {
+                "title": "geo-idbridge-toolkit",
+                "githubUserName": "FlowMCP",
+                "githubRepository": "geo-idbridge-toolkit",
                 "githubWorkflowPath": "test-on-push.yml"
             }
         ]
