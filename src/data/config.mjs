@@ -122,6 +122,12 @@ const config = [
                 "githubUserName": "FlowMCP",
                 "githubRepository": "web-cc-toolkit",
                 "githubWorkflowPath": "test-on-push.yml"
+            },
+            {
+                "title": "web-clickstream-toolkit",
+                "githubUserName": "FlowMCP",
+                "githubRepository": "web-clickstream-toolkit",
+                "githubWorkflowPath": "test-on-push.yml"
             }
         ]
     }
